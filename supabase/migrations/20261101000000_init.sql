@@ -29,7 +29,7 @@ create table if not exists settings (
   address text not null default 'Centrex House, Unit 2, Livingston, EH54 7BH',
   contact_email text not null default 'info@crossfithouseofwolves.com',
   ico_number text default '[ICO registration number]',
-  accent text not null default '#f2f2f0',
+  accent text not null default '#fff300',
   logo_url text,
   late_cancel_hours int not null default 2,
   book_ahead_days int not null default 7,

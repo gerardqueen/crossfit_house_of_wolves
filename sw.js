@@ -1,7 +1,7 @@
 // Offline shell for the installed app. Pages and scripts load from the network first so updates show
 // straight away; the cached copy is only used when there's no signal. Data calls are never cached.
-const CACHE = 'how-v1';
-const SHELL = ['./', 'index.html', 'live.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'privacy.html', 'terms.html'];
+const CACHE = 'how-v2';
+const SHELL = ['./', 'index.html', 'live.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'assets/how-logo.png', 'privacy.html', 'terms.html'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

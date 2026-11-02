@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0b">
+<meta property="og:image" content="assets/how-logo.png">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0b;--s1:#131315;--s2:#1b1b1e;--s3:#26262a;--line:#2d2d32;--ink:#f3f3f1;--ink2:#b6b6bb;--mute:#7a7a81;--accent:#f2f2f0;--accent-ink:#0a0a0b;--good:#3ecf8e;--warn:#f5b041;--bad:#ff6158;--r:14px;--hf:'Big Shoulders Display',Impact,'Arial Narrow',sans-serif;--bf:'Barlow',system-ui,-apple-system,sans-serif}
+:root{--bg:#0a0a0b;--s1:#131315;--s2:#1b1b1e;--s3:#26262a;--line:#2d2d32;--ink:#f3f3f1;--ink2:#b6b6bb;--mute:#7a7a81;--accent:#fff300;--accent-ink:#0a0a0b;--good:#3ecf8e;--warn:#f5b041;--bad:#ff6158;--r:14px;--hf:'Big Shoulders Display',Impact,'Arial Narrow',sans-serif;--bf:'Barlow',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bf);font-size:15px;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
@@ -38,6 +39,7 @@ header.top{padding-top:max(10px,env(safe-area-inset-top));height:calc(58px + env
 @media(max-width:600px){.hide-sm{display:none}}@media(min-width:601px){.show-sm{display:none}}
 .mark{width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--hf);font-weight:900;font-size:14px;letter-spacing:.02em;overflow:hidden;flex:none}
 .mark img{width:100%;height:100%;object-fit:cover}
+.mark:has(img){background:#000;border:1px solid var(--line)}
 .brand b{font-family:var(--hf);font-size:20px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;display:block;line-height:1;overflow:hidden;text-overflow:ellipsis}
 .brand small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-top:2px}
 .seg{display:flex;background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:3px;margin-left:auto;flex:none}
@@ -242,7 +244,7 @@ details summary{cursor:pointer;color:var(--ink2);font-size:13px;font-weight:600}
 <script>
 'use strict';
 /* ============ CONSTANTS ============ */
-const KEY='how-gym-demo-v1';
+const KEY='how-gym-demo-v2';
 const TYPES={
   wod:{name:'CrossFit WoD',cap:16,c:'#d9d9d6',track:'wod'},
   partner:{name:'Partner WoD',cap:20,c:'#b48ce0',track:'wod'},
@@ -266,7 +268,7 @@ const COACHES=['Andun','Gavin','Rachael','Kirsty','Kanisha','Huw','Mike'];
 const FOCUS=['My own programme','Catching up on a missed WoD','Hyrox / engine work','Gymnastics skills','Olympic lifting','Competition prep','Mobility & recovery'];
 const LIFTS=['Back Squat','Front Squat','Deadlift','Strict Press','Push Press','Clean','Clean & Jerk','Snatch','Bench Press'];
 const BENCH=[['Fran','time'],['Grace','time'],['Helen','time'],['Cindy','rounds'],['2k Row','time'],['5k Run','time'],['Hyrox (race)','time'],['Max Pull-ups','reps']];
-const PRESETS=[['Pack White','#f2f2f0'],['Ember','#ff6a2b'],['Blood Moon','#e0323f'],['Ice','#7cc6f2'],['Gold','#e8b931'],['Pine','#3ecf8e']];
+const PRESETS=[['House Yellow','#fff300'],['Pack White','#f2f2f0'],['Ember','#ff6a2b'],['Blood Moon','#e0323f'],['Ice','#7cc6f2'],['Gold','#e8b931'],['Pine','#3ecf8e']];
 const DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 
 /* ============ HELPERS ============ */
@@ -348,7 +350,7 @@ function seed(keepBrand){
   members[13].status='frozen';members[13].frozenUntil=ymd(add(T,12));
   members[19].parq=true;
   const S0={v:1,seedWeek:ymd(mon(T)),meId:'m1',
-    brand:keepBrand||{accent:'#f2f2f0',name:'House of Wolves',logo:null},
+    brand:keepBrand||{accent:'#fff300',name:'House of Wolves',logo:null},
     cfg:{lateHrs:2,ahead:7,ogCap:10,autoPromote:true,introRemind:7,release:'20:00'},
     template:tpl(),ogWin:{0:[['10:30','12:00'],['13:30','17:00']],1:[['10:30','12:00'],['13:30','17:00']],2:[['10:30','12:00'],['13:30','17:00']],3:[['10:30','12:00'],['13:30','17:00']],4:[['10:30','12:00'],['13:30','17:00'],['18:15','20:00']],5:[['11:15','13:30']],6:[['10:00','13:00']]},
     overrides:{},bookings:{},members,prog:{},scores:{},prs:{},og:[],leads:[],notifs:[],hist:{},log:[]};
@@ -569,11 +571,12 @@ const MTABS=[['today','Today'],['classes','Classes'],['og','Open Gym'],['progres
 const STABS=[['dash','Dashboard'],['roster','Check-in'],['prog','Programming'],['tt','Timetable'],['ogb','Open Gym'],['members','Members'],['leads','Leads'],['settings','Settings']];
 
 function applyBrand(){
-  const a=S.brand.accent||'#f2f2f0';const r=document.documentElement.style;r.setProperty('--accent',a);
+  const a=S.brand.accent||'#fff300';const r=document.documentElement.style;r.setProperty('--accent',a);
   const h=a.replace('#','');const [R,G,B]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4));
   r.setProperty('--accent-ink',(.2126*R+.7152*G+.0722*B)>.4?'#0a0a0b':'#ffffff');
 }
-function markHTML(){return `<div class="mark">${S.brand.logo?`<img src="${S.brand.logo}" alt="">`:'HOW'}</div>`}
+const DEFAULT_LOGO='assets/how-logo.png';
+function markHTML(){return `<div class="mark"><img src="${S.brand.logo||DEFAULT_LOGO}" alt="House of Wolves" onerror="this.remove()"></div>`}
 function render(){
   applyBrand();
   const staff=UI.role==='staff';

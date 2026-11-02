@@ -186,7 +186,7 @@
   /* ---------------- boot ---------------- */
   async function boot() {
     document.querySelector('.pv')?.remove();
-    $('#app').innerHTML = '<div style="min-height:100vh;display:grid;place-items:center"><div class="mark" style="width:56px;height:56px">HOW</div></div>';
+    $('#app').innerHTML = '<div style="min-height:100vh;display:grid;place-items:center"><img src="assets/how-logo.png" alt="House of Wolves" style="width:120px;height:120px;border-radius:24px"></div>';
     try {
       await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js');
     } catch (e) { $('#app').innerHTML = `<div class="empty" style="margin:40px">${esc(e.message)}. Check your connection and reload.</div>`; return; }
